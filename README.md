@@ -23,7 +23,6 @@ The current import flow supports `30 days`, `90 days`, or `all available history
 - A `Sync Apple Health` page for uploading fresh Apple Health ZIP exports
 - A parser that converts Apple Health exports into normalized local datasets
 - Import progress feedback for long ZIP parsing tasks
-- A lightweight local sync receiver for a future private iPhone companion app
 
 ## Install requirements
 
@@ -41,25 +40,12 @@ Then open the `Sync Apple Health` page in the sidebar and upload the Apple Healt
 
 The app will parse the export and save normalized files in `data/` for the dashboard to use locally.
 
-## Optional private iPhone sync
-
-This repo also includes a small local sync receiver:
-
-```bash
-python scripts/sync_server.py
-```
-
-That receiver is designed for a private iPhone app that reads HealthKit and sends JSON over local Wi-Fi.
-The iPhone-side contract is documented in [docs/iphone_sync_plan.md](docs/iphone_sync_plan.md).
-
 ## Project structure
 
 - `app.py`: dashboard home page
 - `pages/`: Streamlit pages for trends, workouts, and Apple Health sync
 - `health_data.py`: Apple Health ZIP parsing and data normalization
 - `data/`: generated local datasets created after import
-- `scripts/sync_server.py`: optional local receiver for future phone-to-computer sync
-- `ios/AppleHealthSync/`: SwiftUI scaffold for a private iPhone companion app
 
 ## Export from Apple Health
 
